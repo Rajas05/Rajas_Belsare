@@ -2770,6 +2770,8 @@ body.dark-mode .copyright {
 /* ============================================
    Responsive Adjustments
    ============================================ */
+
+/* Tablet - 1024px */
 @media (max-width: 1024px) {
 
     .hub:nth-child(odd),
@@ -2782,43 +2784,193 @@ body.dark-mode .copyright {
     .hub-marker {
         left: 10%;
     }
+
+    .timeline-nav {
+        left: 20px;
+        max-width: 250px;
+    }
+
+    .achievements-container {
+        right: 10px;
+        max-width: 260px;
+    }
+
+    .achievement-popup {
+        min-width: 240px;
+        padding: 10px 14px;
+    }
+
+    .hire-me-cta {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
 }
 
+/* Mobile - 768px */
 @media (max-width: 768px) {
-    .content-overlay {
-        padding: 2rem;
-    }
-
-    .name-container {
-        top: 2rem;
-        left: 2rem;
-    }
-
-    .nav-container {
-        top: 2rem;
-        right: 2rem;
-    }
-
-    .social-container {
-        bottom: 2rem;
-        right: 2rem;
-    }
-
-    .name-first,
-    .name-last {
-        font-size: clamp(2rem, 8vw, 3rem);
-    }
-
     :root {
         --cursor-size: 150px;
     }
 
+    /* Hero Section */
+    .content-overlay {
+        padding: 1.5rem;
+    }
+
+    .name-container {
+        top: 1.5rem;
+        left: 1.5rem;
+    }
+
+    .nav-container {
+        top: 1.5rem;
+        right: 1.5rem;
+        gap: 1rem;
+    }
+
+    .nav-link {
+        font-size: 0.8rem;
+    }
+
+    .social-container {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        gap: 0.75rem;
+    }
+
+    .social-link {
+        width: 36px;
+        height: 36px;
+    }
+
+    .name-first,
+    .name-last {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    /* Hide cursor effects on touch devices */
+    .cursor-highlight {
+        display: none;
+    }
+
+    .hero {
+        cursor: auto;
+    }
+
+    /* Image layers */
+    .image-layer {
+        height: 60%;
+    }
+
+    /* Intro Section */
     .intro-section {
-        padding: 2rem;
+        padding: 1.5rem;
     }
 
     .philosophy-popup {
-        padding: 2rem;
+        padding: 1.5rem;
+        max-width: 95vw;
+    }
+
+    .popup-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .popup-content p {
+        font-size: 0.9rem;
+    }
+
+    /* Journey Section - Simplified for mobile */
+    .journey-section {
+        height: 500vh;
+        /* Shorter on mobile */
+    }
+
+    .road-container {
+        height: 100px;
+    }
+
+    /* Truck on mobile - make it visible and properly sized */
+    .truck-container {
+        display: block !important;
+        visibility: visible !important;
+        position: fixed;
+        top: 50%;
+        transform: translate(0, -50%) scale(0.5);
+        z-index: 100;
+        opacity: 0;
+        transition: opacity 0.5s ease, left 0.3s ease-out;
+    }
+
+    .truck-container.visible {
+        opacity: 1 !important;
+        display: block !important;
+        animation: truckDrivingMobile 0.3s ease-in-out infinite;
+    }
+
+    @keyframes truckDrivingMobile {
+
+        0%,
+        100% {
+            transform: translate(0, -50%) scale(0.8) translateY(0);
+        }
+
+        50% {
+            transform: translate(0, -50%) scale(0.8) translateY(-2px);
+        }
+    }
+
+    .truck-svg {
+        width: 120px;
+        height: 70px;
+    }
+
+    .streetlights {
+        display: block !important;
+        /* Show streetlights */
+        transform: scale(0.6);
+        /* Smaller streetlights */
+        transform-origin: center;
+        opacity: 0.8;
+    }
+
+    /* Warehouses/Hubs - Position along road for mobile */
+    .hub {
+        position: absolute !important;
+        width: auto !important;
+        max-width: 100px !important;
+        margin: 0 !important;
+    }
+
+    /* Alternating top/bottom positions for mobile portrait */
+    .hub[data-hub="1"] {
+        top: 30% !important;
+        bottom: auto !important;
+        left: 20% !important;
+    }
+
+    .hub[data-hub="2"] {
+        top: auto !important;
+        bottom: 30% !important;
+        left: 35% !important;
+    }
+
+    .hub[data-hub="3"] {
+        top: 30% !important;
+        bottom: auto !important;
+        left: 50% !important;
+    }
+
+    .hub[data-hub="4"] {
+        top: auto !important;
+        bottom: 30% !important;
+        left: 65% !important;
+    }
+
+    .hub[data-hub="5"] {
+        top: 30% !important;
+        bottom: auto !important;
+        left: 80% !important;
     }
 
     .hub:nth-child(odd),
@@ -2833,48 +2985,433 @@ body.dark-mode .copyright {
         position: relative;
         left: auto;
         transform: none;
-        margin-bottom: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .warehouse-marker {
+        transform: scale(0.7);
+    }
+
+    .warehouse-icon {
+        width: 100px;
+        height: 80px;
+    }
+
+    .warehouse-label {
+        font-size: 0.9rem;
     }
 
     .route-line {
         display: none;
     }
 
-    .truck-container {
+    /* Hub Cards */
+    .hub-card {
+        max-width: 100%;
+        padding: 1.25rem;
+    }
+
+    /* Zoom Overlay - Full screen on mobile */
+    .warehouse-zoom-overlay {
+        padding: 1rem;
+    }
+
+    .zoom-warehouse-container {
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    .zoom-interface {
+        max-width: 100%;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    /* Timeline Nav - Hide on mobile */
+    .timeline-nav {
         display: none;
+    }
+
+    /* Achievements - Top center on mobile */
+    .achievements-container {
+        top: 70px;
+        right: 50%;
+        transform: translateX(50%);
+        max-width: 90vw;
+    }
+
+    .achievement-popup {
+        min-width: auto;
+        max-width: 100%;
+    }
+
+    /* Hire Me CTA - Smaller on mobile */
+    .hire-me-cta {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .hire-icon {
+        font-size: 1.1rem;
+    }
+
+    /* Dark mode toggle */
+    .dark-mode-toggle {
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Destination/Contact Section */
+    .destination-footer {
+        padding: 3rem 1.5rem;
+    }
+
+    .destination-title {
+        font-size: clamp(1.5rem, 5vw, 2rem);
     }
 
     .contact-grid {
         flex-direction: column;
         align-items: stretch;
+        gap: 1rem;
+    }
+
+    .contact-item {
+        justify-content: center;
     }
 }
 
+/* Small Mobile - 480px */
 @media (max-width: 480px) {
+    :root {
+        --cursor-size: 100px;
+    }
+
     .content-overlay {
-        padding: 1.5rem;
+        padding: 1rem;
     }
 
     .name-container {
-        top: 1.5rem;
-        left: 1.5rem;
+        top: 1rem;
+        left: 1rem;
     }
 
     .nav-container {
-        top: 1.5rem;
-        right: 1.5rem;
+        top: 1rem;
+        right: 1rem;
+        gap: 0.75rem;
+    }
+
+    .nav-link {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.8rem;
     }
 
     .social-container {
-        bottom: 1.5rem;
-        right: 1.5rem;
+        bottom: 1rem;
+        right: 1rem;
+        flex-direction: row;
+        gap: 0.5rem;
     }
 
-    :root {
-        --cursor-size: 120px;
+    .social-link {
+        width: 32px;
+        height: 32px;
     }
 
+    .name-first,
+    .name-last {
+        font-size: clamp(1.5rem, 10vw, 2rem);
+    }
+
+    /* Image Layer */
+    .image-layer {
+        height: 50%;
+    }
+
+    /* Philosophy Popup */
+    .philosophy-popup {
+        padding: 1rem;
+    }
+
+    .popup-content h2 {
+        font-size: 1.25rem;
+    }
+
+    .popup-content p {
+        font-size: 0.85rem;
+    }
+
+    /* Hub Cards */
     .hub-card {
-        padding: 1.5rem;
+        padding: 1rem;
+    }
+
+    .hub-title {
+        font-size: 1rem;
+    }
+
+    /* Achievements */
+    .achievements-container {
+        top: 60px;
+    }
+
+    .achievement-popup {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .achievement-icon {
+        font-size: 1.5rem;
+    }
+
+    .achievement-title {
+        font-size: 0.8rem;
+    }
+
+    .achievement-desc {
+        font-size: 0.7rem;
+    }
+
+    /* Hire Me CTA */
+    .hire-me-cta {
+        bottom: 15px;
+        right: 15px;
+        padding: 8px 14px;
+        font-size: 0.75rem;
+        gap: 6px;
+    }
+
+    .hire-text {
+        letter-spacing: 0;
+    }
+
+    /* Dark mode toggle */
+    .dark-mode-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* Destination */
+    .destination-footer {
+        padding: 2rem 1rem;
+    }
+
+    .destination-title {
+        font-size: 1.3rem;
+    }
+
+    .destination-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .contact-item {
+        padding: 0.75rem 1rem;
+    }
+
+    .contact-item span {
+        font-size: 0.85rem;
+    }
+
+    .copyright {
+        font-size: 0.75rem;
+    }
+}
+
+/* Extra small devices - 360px */
+@media (max-width: 360px) {
+
+    .name-first,
+    .name-last {
+        font-size: 1.3rem;
+    }
+
+    .nav-link {
+        font-size: 0.65rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .hire-me-cta .hire-text {
+        display: none;
+    }
+
+    .hire-me-cta {
+        padding: 12px;
+        border-radius: 50%;
+    }
+}
+
+/* Landscape mode on mobile phones */
+@media (max-height: 500px) and (orientation: landscape) {
+
+    /* Hero section adjustments */
+    .hero {
+        height: 100vh;
+    }
+
+    .image-layer {
+        height: 90%;
+    }
+
+    .name-first,
+    .name-last {
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+    }
+
+    .nav-container {
+        gap: 0.5rem;
+    }
+
+    .nav-link {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    /* Journey section - horizontal layout like desktop */
+    .journey-section {
+        height: 400vh;
+    }
+
+    .road-container {
+        height: 60px;
+    }
+
+    /* Warehouses - position along the road like desktop */
+    .hub {
+        position: absolute !important;
+        width: auto;
+        max-width: 180px;
+        margin: 0;
+        transform: translateX(-50%);
+        /* Center horizontally on the stop point */
+    }
+
+    .hub[data-hub="1"] {
+        top: 15% !important;
+        left: 20% !important;
+        bottom: auto !important;
+    }
+
+    .hub[data-hub="2"] {
+        bottom: 15% !important;
+        left: 35% !important;
+        top: auto !important;
+    }
+
+    .hub[data-hub="3"] {
+        top: 15% !important;
+        left: 50% !important;
+        bottom: auto !important;
+    }
+
+    .hub[data-hub="4"] {
+        bottom: 15% !important;
+        left: 65% !important;
+        top: auto !important;
+    }
+
+    .hub[data-hub="5"] {
+        top: 15% !important;
+        left: 80% !important;
+        bottom: auto !important;
+    }
+
+    .warehouse-marker {
+        transform: scale(0.85);
+    }
+
+    .warehouse-icon {
+        width: 100px;
+        height: 70px;
+    }
+
+    .warehouse-label {
+        font-size: 0.8rem;
+    }
+
+    /* Truck in landscape */
+    .truck-container {
+        display: block !important;
+        visibility: visible !important;
+        transform: translate(0, -50%) scale(0.6);
+        /* Increased scale */
+    }
+
+    .truck-container.visible {
+        opacity: 1 !important;
+    }
+
+    .truck-svg {
+        width: 100px;
+        /* Increased size */
+        height: 60px;
+    }
+
+    /* Smaller popups */
+    .philosophy-popup {
+        padding: 1rem;
+        max-width: 80vw;
+    }
+
+    .popup-content h2 {
+        font-size: 1rem;
+    }
+
+    .popup-content p {
+        font-size: 0.75rem;
+    }
+
+    /* Achievements */
+    .achievements-container {
+        top: 10px;
+        right: 10px;
+        transform: none;
+        max-width: 200px;
+    }
+
+    .achievement-popup {
+        padding: 6px 10px;
+        min-width: auto;
+    }
+
+    .achievement-icon {
+        font-size: 1.2rem;
+    }
+
+    .achievement-title {
+        font-size: 0.65rem;
+    }
+
+    .achievement-desc {
+        font-size: 0.55rem;
+    }
+
+    /* CTA button */
+    .hire-me-cta {
+        bottom: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+
+    /* Zoom overlay */
+    .warehouse-zoom-overlay {
+        padding: 0.5rem;
+    }
+
+    .zoom-interface {
+        max-height: 80vh;
+        overflow-y: auto;
+        transform: scale(0.85);
+    }
+
+    /* Dark mode toggle */
+    .dark-mode-toggle {
+        width: 32px;
+        height: 32px;
     }
 }
